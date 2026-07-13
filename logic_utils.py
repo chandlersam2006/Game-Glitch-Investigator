@@ -23,9 +23,9 @@ def parse_guess(raw: str):
 
     try:
         if "." in raw:
-            value = int(float(raw))                    // Fixed Code:
-        else:
-            value = int(raw)
+            # Reject decimal input—only whole numbers allowed
+            return False, None, "Enter a whole number."
+        value = int(raw)
     except Exception:
         return False, None, "That is not a number."
 
